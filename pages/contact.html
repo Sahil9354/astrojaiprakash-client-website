@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  body{
+      background: linear-gradient(to right,
+      #e9db24 0%,
+      #ffffff 50%,
+      #e9db24 100%);
+
+  }
+/* ===============================
+   CONTACT PAGE – GOLD THEME
+================================ */
+
+.contact-page {
+  max-width: 1100px;
+  margin: 70px auto;
+  padding: 20px;
+}
+
+
+/* HEADER */
+.contact-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.contact-header h1 {
+  font-size: 2.4rem;
+  color: black;
+}
+
+.contact-header p {
+  color: black;
+  margin-top: 10px;
+}
+
+/* GRID */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* ===============================
+   CONTACT INFO
+================================ */
+.contact-info {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(122,74,0,0.25);
+}
+
+.contact-info h2 {
+  color: black;
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  margin: 15px 0;
+  font-size: 15px;
+  color: black;
+}
+
+.contact-info i {
+  margin-right: 10px;
+  color: black;
+}
+
+/* WHATSAPP */
+.whatsapp-box {
+  margin-top: 25px;
+}
+
+.whatsapp-box a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #e9db24;
+  color: black;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  transition: transform 0.25s ease;
+}
+
+.whatsapp-box a:hover {
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   CONTACT FORM
+================================ */
+.contact-form {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(122,74,0,0.25);
+}
+
+.contact-form h2 {
+  margin-bottom: 20px;
+  color: black;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid #d6b45a;
+  font-size: 14px;
+  background: white;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+/* SUBMIT BUTTON */
+.contact-form button {
+  width: 100%;
+  padding: 14px;
+  background: #e9db24;
+  color: black;
+  border: none;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(122,74,0,0.35);
+  transition: transform 0.25s ease;
+}
+/* REMOVE UNDERLINE – ALL STATES */
+.whatsapp-box a,
+.whatsapp-box a:hover,
+.whatsapp-box a:active,
+.whatsapp-box a:focus,
+.whatsapp-box a:visited {
+  text-decoration: none !important;
+  color: black;
+}
+
+.whatsapp-box a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.contact-form button:hover {
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-header h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ===============================
+   SUCCESS POPUP
+================================ */
+.success-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.popup-box {
+  background: #fff6d6;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 20px 45px rgba(122,74,0,0.35);
+  animation: scaleUp 0.4s ease;
+}
+
+.popup-box i {
+  font-size: 50px;
+  color: #25D366;
+  margin-bottom: 15px;
+}
+
+.popup-box h2 {
+  margin-bottom: 10px;
+  color: #7a4a00;
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+
+</style>
+</head>
+
+<body>
+<header class="navbar">
+    <div class="logo"><a href="/index.html"><img src="/assets/imgs/logo.png" alt="logo" srcset=""></a></div>
+    <!-- HAMBURGER -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav id="navMenu">
+      <ul class="menu">
+
+        <a href="/index.html">Home</a>
+
+        <a href="/pages/about.html">About US</a>
+
+        <li class="dropdown"> <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="/pages/Consultation_Dosh Nivaran.html">Consultation & Dosh Nivaran</a></li>
+            <li><a href="/pages/Yantra_Mala_Gemstones.html">Yantra, Mala & Gemstones</a></li>
+            <li><a href="/pages/Katha_Vachan.html">Katha Vachan</a></li>
+            <li><a href="/pages/Pooja_Paath.html">Pooja & Paath</a></li>
+          </ul>
+        </li>
+        <a href="/pages/testimonial.html">Reviews</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="https://wa.me/919711887998" target="_blank" class="chat-btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          Chat Now
+        </a>
+      </ul>
+    </nav>
+    <div class="profile"> <i class="fa-solid fa-user"></i> </div>
+  </header>
+  <!-- HERO -->
+  <section class="hero">
+  <div class="hero-track">
+    <div class="hero-marquee">
+      <div class="marquee-content">
+        Your questions matter — we’re listening
+      </div>
+      <div class="marquee-content">
+        Your questions matter — we’re listening
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT PAGE -->
+<section class="contact-page">
+
+  <div class="contact-header">
+    <h1>Get in Touch</h1>
+    <p>We are here to guide you on your spiritual journey</p>
+  </div>
+
+  <div class="contact-wrapper">
+
+    <!-- CONTACT INFO -->
+    <div class="contact-info">
+      <h2>Contact Information</h2>
+      <p><i class="fa-solid fa-location-dot"></i> Faridabad, Haryana, India</p>
+      <p><i class="fa-solid fa-phone"></i> +91 9711887998</p>
+      <p><i class="fa-solid fa-envelope"></i> jpshashtri.jd@gmail.com</p>
+
+      <div class="whatsapp-box">
+        <a href="https://wa.me/919711887998" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM (EMAILJS) -->
+    <form id="contactForm" class="contact-form">
+      <h2>Send Enquiry</h2>
+
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="text" name="phone" placeholder="Phone Number" required>
+
+      <select name="service" required>
+        <option value="">Select Service</option>
+        <option value="Consultation">Consultation & Dosh Nivaran</option>
+        <option value="Yantra, Mala & Gemstones">Yantra, Mala & Gemstones</option>
+        <option value="Puja Paath">Puja Paath</option>
+        <option value="Katha Vachan">Katha Vachan</option>
+        <option value="Vastu">Vastu</option>
+      </select>
+
+      <textarea name="message" placeholder="Write your message..." required></textarea>
+
+      <button type="submit">Submit Enquiry</button>
+    </form>
+
+  </div>
+</section>
+<section class="astro-cta">
+    <div class="astro-cta-box">
+
+      <span class="astro-badge">Trusted Astrology Services</span>
+
+      <h2>
+        Solutions for Life, Guided by <span>Sanatan Vidya</span>
+      </h2>
+
+      <p>
+        From astrology consultation and dosh nivaran to pooja, paath,
+        katha vachan and sacred remedies — receive guidance
+        with devotion, clarity and responsibility.
+      </p>
+
+      <a href="https://wa.me/919711887998?text=%F0%9F%99%8F%20Namaste%20Pandit%20Ji,%0AI%20would%20like%20astrology%20guidance.%0APlease%20guide%20me."
+        target="_blank" class="astro-btn">
+        Consult on WhatsApp
+      </a>
+
+    </div>
+  </section>
+    <footer class="astro-footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div class="footer-col">
+<div class="footer-brand">
+  <a href="index.html" class="footer-logo">
+    <img src="/assets/imgs/logo.png" alt="logo">
+  </a>
+
+  <div class="footer-brand-text">
+    <span class="brand-bhakti">Shiv Shakti</span>
+    <span class="brand-vansh">Jyotish Kendra</span>
+  </div>
+</div>
+      <p>
+        Authentic Vedic astrology guidance for life, career, marriage,
+        health and spiritual peace.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/pages/about.html">About</a></li>
+        <li><a href="/index.html#services">Services</a></li>
+        <li><a href="/pages/testimonial.html">Reviews</a></li>
+      </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="/pages/Consultation_Dosh Nivaran.html">Consultation & Dosh Nivaran</a></li>
+        <li><a href="/pages/Yantra_Mala_Gemstones.html">Yantra, Mala & Gemstones</a></li>
+        <li><a href="/pages/Katha_Vachan.html">Pooja Paath</a></li>
+        <li><a href="/pages/Pooja_Paath.html">Katha Vachan</a></li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="footer-col">
+      <h4>Connect With Us</h4>
+
+      <div class="footer-social">
+        <a href="https://www.facebook.com/bhaktivansh/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@Bhaktivansh" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/919711887998" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Shiv Shakti Jyotish Kendra Astrology. All Rights Reserved.
+  </div>
+</footer>
+
+<!-- SUCCESS POPUP -->
+<div id="successPopup" class="success-popup">
+  <div class="popup-box">
+    <i class="fa-solid fa-circle-check"></i>
+    <h2>Redirecting To Whatsapp.</h2>
+    <p>We will contact you shortly on WhatsApp.</p>
+  </div>
+</div>
+  <a href="tel:+919910430260" class="floating-call" aria-label="Call Pandit Ji">
+  <i class="fa-solid fa-phone"></i>
+</a>
+
+<a href="https://wa.me/919711887998"
+   target="_blank"
+   class="floating-whatsapp"
+   aria-label="WhatsApp Pandit Ji">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const name = this.name.value;
+  const email = this.email.value;
+  const phone = this.phone.value;
+  const service = this.service.value;
+  const message = this.message.value;
+
+  const whatsappNumber = "919711887998";
+
+  const whatsappMessage =
+    `🛕 *New Enquiry* 🛕\n\n` +
+    `👤 Name: ${name}\n` +
+    `📧 Email: ${email}\n` +
+    `📞 Phone: ${phone}\n` +
+    `🛠 Service: ${service}\n\n` +
+    `📝 Message:\n${message}`;
+
+  const whatsappURL =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+  // Show success popup
+  document.getElementById("successPopup").style.display = "flex";
+
+  // Redirect to WhatsApp after 2 seconds
+  setTimeout(() => {
+    window.location.href = whatsappURL;
+  }, 2000);
+
+  this.reset();
+});
+</script>
+
+<script src="/js/main.js"></script>
+
+</body>
+</html>

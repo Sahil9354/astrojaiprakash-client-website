@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <title>Testimonial</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      background: linear-gradient(to right,
+      #e9db24 0%,
+      #ffffff 50%,
+      #e9db24 100%);
+      color: #2a1a00;
+    }
+
+    /* ===============================
+       PAGE HEADER
+    ================================ */
+    .page-header {
+      background: white;
+      color: black;
+      min-height: 25vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0px 20px 0px;
+    }
+
+    .page-header h1 {
+      font-size: 3.2rem;
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      opacity: 0.9;
+      color: black;
+    }
+
+    /* ===============================
+       FEED GRID
+    ================================ */
+    .feed-container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    /* ===============================
+       THOUGHT CARD
+    ================================ */
+    .thought-card {
+      background: whitesmoke;
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(122, 74, 0, 0.22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .thought-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 55px rgba(122, 74, 0, 0.35);
+    }
+
+    .thought-card .header {
+      display: flex;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid #e3ce90;
+    }
+
+    .thought-card .header img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 14px;
+      border: 2px solid #caa44a;
+    }
+
+    .thought-card .name {
+      font-weight: 700;
+      color: black;
+      font-size: 1rem;
+    }
+
+    .thought-card .date {
+      font-size: 0.8rem;
+      color: black;
+    }
+
+    .thought-card .content {
+      padding: 22px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: blac;
+      flex-grow: 1;
+    }
+
+    .thought-card .footer {
+      padding: 16px 20px;
+      border-top: 1px solid #ecd89a;
+      text-align: right;
+    }
+
+    /* ===============================
+       SHARE BUTTON
+    ================================ */
+    .share-btn {
+      background: linear-gradient(135deg, #7a4a00, #caa44a);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 22px rgba(122, 74, 0, 0.35);
+    }
+
+    .share-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .share-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ===============================
+       CTA SECTION
+    ================================ */
+    .cta-section {
+      margin: 60px 20px;
+      padding: 50px 20px;
+      background: white;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(122, 74, 0, 0.3);
+    }
+
+    .cta-section h2 {
+      font-size: 1.8rem;
+      color: black;
+      margin-bottom: 10px;
+    }
+
+    .cta-section p {
+      color: black;
+      margin-bottom: 22px;
+    }
+
+    .cta-btn {
+      background: #e9db24;
+  color: black;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.3s ease;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ===============================
+       RESPONSIVE
+    ================================ */
+    @media (max-width: 768px) {
+      .page-header h1 {
+        font-size: 2.1rem;
+      }
+
+      .page-header p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-header h1 {
+        font-size: 1.7rem;
+      }
+
+      .thought-card .content {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo"><a href="/index.html"><img src="/assets/imgs/logo.png" alt="logo" srcset=""></a></div>
+    <!-- HAMBURGER -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav id="navMenu">
+      <ul class="menu">
+
+        <a href="/index.html">Home</a>
+
+        <a href="/pages/about.html">About US</a>
+
+        <li class="dropdown"> <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="/pages/Consultation_Dosh Nivaran.html">Consultation & Dosh Nivaran</a></li>
+            <li><a href="/pages/Yantra_Mala_Gemstones.html">Yantra, Mala & Gemstones</a></li>
+            <li><a href="/pages/Katha_Vachan.html">Katha Vachan</a></li>
+            <li><a href="/pages/Pooja_Paath.html">Pooja & Paath</a></li>
+          </ul>
+        </li>
+        <a href="/pages/testimonial.html">Reviews</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="https://wa.me/919711887998" target="_blank" class="chat-btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          Chat Now
+        </a>
+      </ul>
+    </nav>
+    <div class="profile"> <i class="fa-solid fa-user"></i> </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>Community Thoughts</h1>
+    <p>What our clients and followers are saying about our spiritual guidance</p>
+  </div>
+
+  <!-- FEED -->
+  <div class="feed-container">
+    <!-- THOUGHT CARD -->
+    <div class="thought-card">
+      <div class="header">
+        <img src="/assets/imgs/user1.jpg" alt="User 1">
+        <div>
+          <div class="name">Priya Sharma</div>
+          <div class="date">Jan 5, 2026</div>
+        </div>
+      </div>
+      <div class="content">
+        I consulted for Mangal Dosha remedies and their guidance truly transformed my life. Highly recommended!
+      </div>
+      <div class="footer">
+        <button class="share-btn" onclick="shareThought(this)"
+          data-text="I consulted for Mangal Dosha remedies and their guidance truly transformed my life. Highly recommended!">
+          Share
+        </button>
+
+      </div>
+    </div>
+
+    <div class="thought-card">
+      <div class="header">
+        <img src="/assets/imgs/user2.jpg" alt="User 2">
+        <div>
+          <div class="name">Ramesh Verma</div>
+          <div class="date">Dec 28, 2025</div>
+        </div>
+      </div>
+      <div class="content">
+        The Pitra Dosha Shanti rituals were explained and performed professionally. I feel much lighter and blessed now.
+      </div>
+      <div class="footer">
+        <button class="share-btn" onclick="shareThought(this)"
+          data-text="I consulted for Mangal Dosha remedies and their guidance truly transformed my life. Highly recommended!">
+          Share
+        </button>
+
+      </div>
+    </div>
+
+    <div class="thought-card">
+      <div class="header">
+        <img src="/assets/imgs/user3.jpg" alt="User 3">
+        <div>
+          <div class="name">Anjali Kapoor</div>
+          <div class="date">Nov 15, 2025</div>
+        </div>
+      </div>
+      <div class="content">
+        Their Katha Vachan sessions are enlightening. Very happy with the spiritual guidance and learning experience.
+      </div>
+      <div class="footer">
+        <button class="share-btn" onclick="shareThought(this)"
+          data-text="I consulted for Mangal Dosha remedies and their guidance truly transformed my life. Highly recommended!">
+          Share
+        </button>
+
+      </div>
+    </div>
+
+    <div class="thought-card">
+      <div class="header">
+        <img src="/assets/imgs/user4.jpg" alt="User 4">
+        <div>
+          <div class="name">Sandeep Rao</div>
+          <div class="date">Oct 20, 2025</div>
+        </div>
+      </div>
+      <div class="content">
+        The Dosh Nivaran consultation helped me understand and correct the Dosha effectively. Highly professional
+        service.
+      </div>
+      <div class="footer">
+        <button class="share-btn" onclick="shareThought(this)"
+          data-text="I consulted for Mangal Dosha remedies and their guidance truly transformed my life. Highly recommended!">
+          Share
+        </button>
+
+      </div>
+    </div>
+    <div class="thought-card">
+  <div class="header">
+    <img src="/assets/imgs/user5.jpg" alt="User 5">
+    <div>
+      <div class="name">Neha Gupta</div>
+      <div class="date">Dec 2, 2026</div>
+    </div>
+  </div>
+  <div class="content">
+    The astrology consultation gave me clarity about my career path. The remedies were simple and effective.
+  </div>
+  <div class="footer">
+    <button class="share-btn" onclick="shareThought(this)"
+      data-text="The astrology consultation gave me clarity about my career path. The remedies were simple and effective.">
+      Share
+    </button>
+  </div>
+</div>
+
+<div class="thought-card">
+  <div class="header">
+    <img src="/assets/imgs/user6.jpg" alt="User 6">
+    <div>
+      <div class="name">Amit Mishra</div>
+      <div class="date">Jan 18, 2026</div>
+    </div>
+  </div>
+  <div class="content">
+    I attended the Katha Vachan session with my family. It was peaceful, meaningful and spiritually uplifting.
+  </div>
+  <div class="footer">
+    <button class="share-btn" onclick="shareThought(this)"
+      data-text="I attended the Katha Vachan session with my family. It was peaceful, meaningful and spiritually uplifting.">
+      Share
+    </button>
+  </div>
+</div>
+  </div>
+
+  <!-- CTA -->
+  <section class="astro-cta">
+    <div class="astro-cta-box">
+
+      <span class="astro-badge">Trusted Astrology Services</span>
+
+      <h2>
+        Solutions for Life, Guided by <span>Sanatan Vidya</span>
+      </h2>
+
+      <p>
+        From astrology consultation and dosh nivaran to pooja, paath,
+        katha vachan and sacred remedies — receive guidance
+        with devotion, clarity and responsibility.
+      </p>
+
+      <a href="https://wa.me/919711887998?text=%F0%9F%99%8F%20Namaste%20Pandit%20Ji,%0AI%20would%20like%20astrology%20guidance.%0APlease%20guide%20me."
+        target="_blank" class="astro-btn">
+        Consult on WhatsApp
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+      <footer class="astro-footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div class="footer-col">
+<div class="footer-brand">
+  <a href="index.html" class="footer-logo">
+    <img src="/assets/imgs/logo.png" alt="logo">
+  </a>
+
+  <div class="footer-brand-text">
+    <span class="brand-bhakti">Shiv Shakti</span>
+    <span class="brand-vansh">Jyotish Kendra</span>
+  </div>
+</div>
+      <p>
+        Authentic Vedic astrology guidance for life, career, marriage,
+        health and spiritual peace.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/pages/about.html">About</a></li>
+        <li><a href="/index.html#services">Services</a></li>
+        <li><a href="/pages/testimonial.html">Reviews</a></li>
+      </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="/pages/Consultation_Dosh Nivaran.html">Consultation & Dosh Nivaran</a></li>
+        <li><a href="/pages/Yantra_Mala_Gemstones.html">Yantra, Mala & Gemstones</a></li>
+        <li><a href="/pages/Katha_Vachan.html">Pooja Paath</a></li>
+        <li><a href="/pages/Pooja_Paath.html">Katha Vachan</a></li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="footer-col">
+      <h4>Connect With Us</h4>
+
+      <div class="footer-social">
+        <a href="https://www.facebook.com/bhaktivansh/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@Bhaktivansh" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/919711887998" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Shiv Shakti Jyotish Kendra Astrology. All Rights Reserved.
+  </div>
+</footer>
+  <a href="tel:+919910430260" class="floating-call" aria-label="Call Pandit Ji">
+  <i class="fa-solid fa-phone"></i>
+</a>
+
+<a href="https://wa.me/919711887998"
+   target="_blank"
+   class="floating-whatsapp"
+   aria-label="WhatsApp Pandit Ji">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+  <script src="/js/main.js"></script>
+</body>
+
+</html>

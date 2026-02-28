@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index</title>
+    <!-- SEO Meta -->
+    <meta name="description" content="Shiv Shakti Jyotish Kendra offers Vedic astrology consultation, Kundali analysis, horoscope predictions, dosh nivaran, pooja paath and spiritual guidance." />
+    <meta name="keywords" content="" />
+    <meta name="author" content="astrojaiprakash" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body> <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo"><a href="index.html"><img src="/assets/imgs/logo.png" alt="logo" srcset=""></a></div>
+        <!-- HAMBURGER -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav id="navMenu">
+            <ul class="menu">
+
+                <a href="/index.html">Home</a>
+
+                <a href="/pages/about.html">About US</a>
+
+                <li class="dropdown"> <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/pages/Consultation_Dosh Nivaran.html">Consultation & Dosh Nivaran</a></li>
+                        <li><a href="/pages/Yantra_Mala_Gemstones.html">Yantra, Mala & Gemstones</a></li>
+                        <li><a href="/pages/Katha_Vachan.html">Katha Vachan</a></li>
+                        <li><a href="/pages/Pooja_Paath.html">Pooja & Paath</a></li>
+                    </ul>
+                </li>
+                <a href="/pages/testimonial.html">Reviews</a>
+                <a href="/pages/contact.html">Contact</a>
+                <a href="https://wa.me/919711887998" target="_blank" class="chat-btn">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Chat Now
+                </a>
+            </ul>
+        </nav>
+        <div class="profile"> <i class="fa-solid fa-user"></i> </div>
+    </header>
+
+    <section class="prehero-section">
+        <div class="container">
+            <!-- Left Side - Content -->
+            <div class="left-content">
+                <h1> Shiv Shakti Jyotish Kendra 🔱</h1>
+                <p class="description">
+                    Unlock the mysteries of your destiny with ancient Vedic astrology wisdom.
+                    Get personalized Kundali analysis, accurate horoscope predictions, and spiritual
+                    guidance from our expert astrologers. Experience the divine connection between
+                    celestial movements and your life's journey. Transform your future today with
+                    our precise astrological insights.
+                </p>
+                <a href="https://wa.me/919711887998?text=Hello%20🙏%0AI%20would%20like%20to%20know%20more%20about%20your%20astrology%20services.%20This%20is%20a%20general%20enquiry."
+                    target="_blank" class="btn btn-primary whatsapp-btn" text-decoration="none">
+                    chat on WhatsApp
+                </a>
+
+            </div>
+
+            <!-- Right Side - Unified Two-Step Form -->
+            <div class="right-form">
+                <h2 class="form-title">📿 Astrology Consultation 📿</h2>
+
+                <!-- Step Indicator -->
+                <div class="step-indicator">
+                    <div class="step active" id="step-indicator-1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Details</div>
+                    </div>
+                    <div class="step-divider"></div>
+                    <div class="step" id="step-indicator-2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Payment</div>
+                    </div>
+                </div>
+
+                <form id="unifiedForm">
+                    <!-- Step 1: Personal Details -->
+                    <div class="form-step active" id="step1">
+                        <div class="form-group">
+                            <label for="service">Select Service *</label>
+                            <select id="service" name="service" required onchange="updatePrice()">
+                                <option value="">Choose a service</option>
+                                <option value="Horoscope - Rs. 500">Horoscope (₹ 500/-)</option>
+                                <option value="Kundali - Rs. 500">Kundali (₹ 500/-)</option>
+                                <option value="Vastu">Vastu</option>
+                                <option value="Others">Others (Contact for pricing)</option>
+                            </select>
+                        </div>
+
+                        <div class="price-tag" id="priceDisplay" style="display: none;">
+                            <div>Consultation Fee</div>
+                            <div class="amount" id="priceAmount">₹ 500/-</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="unified-name">Name *</label>
+                            <input type="text" id="unified-name" name="name" placeholder="Enter your full name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="unified-male" name="gender" value="Male" required>
+                                    <label for="unified-male">Male</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="unified-female" name="gender" value="Female" required>
+                                    <label for="unified-female">Female</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="unified-dob">Date of Birth</label>
+                            <input type="date" id="unified-dob" name="dob">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="unified-tob">Time of Birth</label>
+                            <input type="time" id="unified-tob" name="tob">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="unified-pob">Place of Birth</label>
+                            <input type="text" id="unified-pob" name="pob" placeholder="Enter your birth place">
+                        </div>
+
+                        <div class="step-navigation">
+                            <button type="button" class="btn-next" onclick="goToStep(2)">
+                                Next: Payment ➜
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Payment -->
+                    <div class="form-step" id="step2">
+                        <div class="payment-section" id="paymentSection">
+                            <h3 class="payment-section-title">💳 Complete Your Payment</h3>
+
+                            <div class="price-tag">
+                                <div>Total Amount</div>
+                                <div class="amount" id="finalAmount">₹ 500/-</div>
+                            </div>
+
+                            <div class="payment-layout">
+                                <div class="payment-left">
+                                    <div class="qr-code">
+                                        <img src="assets/imgs/qr.png" alt="Payment QR Code"
+                                            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect fill=\'%23FFD700\' width=\'200\' height=\'200\'/%3E%3Ctext x=\'100\' y=\'100\' font-size=\'16\' text-anchor=\'middle\' dominant-baseline=\'middle\' fill=\'%231a0a00\'%3EQR Code%3C/text%3E%3C/svg%3E'">
+                                    </div>
+                                    <p class="payment-note">Scan QR code to pay</p>
+                                </div>
+
+                                <div class="payment-right">
+                                    <div class="upi-id">UPI: 9910430260@pz</div>
+                                    <div class="upi-id">UPI: jpshashtri.jd@ybl</div>
+                                    <p style="font-size: 0.85rem; color: #2d1810; margin-top: 8px; text-align: center;">
+                                        📱 Or copy UPI ID to any payment app
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Payment Proof Instruction
+                            <div class="upload-section">
+                                <div class="upload-icon">📎</div>
+                                <h4>Attach Payment Proof on WhatsApp</h4>
+                                <p style="text-align:center;">
+                                    After clicking <strong>Submit & Send</strong>, WhatsApp will open automatically.<br>
+                                    Please attach your <strong>payment screenshot</strong> there to complete the
+                                    process.
+                                </p>
+
+                                <div class="whatsapp-hint">
+                                    📱 WhatsApp → 📎 Attach → Gallery → Select Screenshot
+                                </div>
+                            </div> -->
+
+                        </div>
+
+                        <div class="step-navigation">
+                            <button type="button" class="btn-prev" onclick="goToStep(1)">
+                                ← Back
+                            </button>
+                            <button type="submit" class="btn-next">
+                                Submit & Send ✨
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('paymentModal')">&times;</button>
+            <h2 class="form-title">💰 Horoscope Consultation 💰</h2>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step active" id="pay-step-indicator-1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Details</div>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step" id="pay-step-indicator-2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Payment</div>
+                </div>
+            </div>
+
+            <form id="paymentForm">
+                <!-- Step 1: Personal Details -->
+                <div class="form-step active" id="pay-step1">
+                    <div class="price-tag">
+                        <div>Horoscope Consultation</div>
+                        <div class="amount">₹ 500/-</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pay-name">Name *</label>
+                        <input type="text" id="pay-name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="pay-male" name="gender" value="Male" required>
+                                <label for="pay-male">Male</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="pay-female" name="gender" value="Female" required>
+                                <label for="pay-female">Female</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pay-dob">Date of Birth</label>
+                        <input type="date" id="pay-dob" name="dob">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pay-tob">Time of Birth</label>
+                        <input type="time" id="pay-tob" name="tob">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pay-pob">Place of Birth</label>
+                        <input type="text" id="pay-pob" name="pob" placeholder="Enter your birth place">
+                    </div>
+
+                    <div class="step-navigation">
+                        <button type="button" class="btn-next" onclick="goToModalStep('payment', 2)">
+                            Next: Payment ➜
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Payment -->
+                <div class="form-step" id="pay-step2">
+                    <div class="payment-section">
+                        <h3 class="payment-section-title">💳 Complete Your Payment</h3>
+
+                        <div class="price-tag">
+                            <div>Total Amount</div>
+                            <div class="amount">₹ 500/-</div>
+                        </div>
+
+                        <div class="payment-layout">
+                            <div class="payment-left">
+                                <div class="qr-code">
+                                    <img src="assets/imgs/qr.png" alt="Payment QR Code"
+                                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect fill=\'%23FFD700\' width=\'200\' height=\'200\'/%3E%3Ctext x=\'100\' y=\'100\' font-size=\'16\' text-anchor=\'middle\' dominant-baseline=\'middle\' fill=\'%231a0a00\'%3EQR Code%3C/text%3E%3C/svg%3E'">
+                                </div>
+                                <p class="payment-note">Scan QR code to pay</p>
+                            </div>
+
+                            <div class="payment-right">
+                                <div class="upi-id">UPI: 9910430260@pz</div>
+                                <div class="upi-id">UPI: jpshashtri.jd@ybl</div>
+                                <p style="font-size: 0.75rem; color: #2d1810; margin-top: 6px; text-align: center;">
+                                    📱 Or copy UPI ID
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Upload Screenshot Section -->
+                        <div class="upload-section">
+                            <div class="upload-icon">📸</div>
+                            <h4>Upload Payment Screenshot</h4>
+                            <p>After making payment, upload screenshot</p>
+
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="pay-screenshot" name="payment-screenshot" accept="image/*"
+                                    class="file-upload-input" onchange="displayModalFileName('payment', this)">
+                            </div>
+
+                            <div id="payFileNameDisplay" class="file-name-display">
+                                ✅ <span id="payFileName"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-navigation">
+                        <button type="button" class="btn-prev" onclick="goToModalStep('payment', 1)">
+                            ← Back
+                        </button>
+                        <button type="submit" class="btn-next">
+                            Submit & Send ✨
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Kundali Check Modal -->
+    <div id="kundaliModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('kundaliModal')">&times;</button>
+            <h2 class="form-title">🌟 Kundali Consultation 🌟</h2>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step active" id="kun-step-indicator-1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Details</div>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step" id="kun-step-indicator-2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Payment</div>
+                </div>
+            </div>
+
+            <form id="kundaliForm">
+                <!-- Step 1: Personal Details -->
+                <div class="form-step active" id="kun-step1">
+                    <div class="price-tag">
+                        <div>Kundali Consultation</div>
+                        <div class="amount">₹ 500/-</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kun-name">Name *</label>
+                        <input type="text" id="kun-name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="kun-male" name="gender" value="Male" required>
+                                <label for="kun-male">Male</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="kun-female" name="gender" value="Female" required>
+                                <label for="kun-female">Female</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kun-dob">Date of Birth</label>
+                        <input type="date" id="kun-dob" name="dob">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kun-tob">Time of Birth</label>
+                        <input type="time" id="kun-tob" name="tob">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kun-pob">Place of Birth</label>
+                        <input type="text" id="kun-pob" name="pob" placeholder="Enter your birth place">
+                    </div>
+
+                    <div class="step-navigation">
+                        <button type="button" class="btn-next" onclick="goToModalStep('kundali', 2)">
+                            Next: Payment ➜
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Payment -->
+                <div class="form-step" id="kun-step2">
+                    <div class="payment-section">
+                        <h3 class="payment-section-title">💳 Complete Your Payment</h3>
+
+                        <div class="price-tag">
+                            <div>Total Amount</div>
+                            <div class="amount">₹ 500/-</div>
+                        </div>
+
+                        <div class="payment-layout">
+                            <div class="payment-left">
+                                <div class="qr-code">
+                                    <img src="assets/imgs/qr.png" alt="Payment QR Code"
+                                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect fill=\'%23FFD700\' width=\'200\' height=\'200\'/%3E%3Ctext x=\'100\' y=\'100\' font-size=\'16\' text-anchor=\'middle\' dominant-baseline=\'middle\' fill=\'%231a0a00\'%3EQR Code%3C/text%3E%3C/svg%3E'">
+                                </div>
+                                <p class="payment-note">Scan QR code to pay</p>
+                            </div>
+
+                            <div class="payment-right">
+                                <div class="upi-id">UPI: 9910430260@pz</div>
+                                <div class="upi-id">UPI: jpshashtri.jd@ybl</div>
+                                <p style="font-size: 0.75rem; color: #2d1810; margin-top: 6px; text-align: center;">
+                                    📱 Or copy UPI ID
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Upload Screenshot Section -->
+                        <div class="upload-section">
+                            <div class="upload-icon">📸</div>
+                            <h4>Upload Payment Screenshot</h4>
+                            <p>After making payment, upload screenshot</p>
+
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="kun-screenshot" name="payment-screenshot" accept="image/*"
+                                    class="file-upload-input" onchange="displayModalFileName('kundali', this)">
+                            </div>
+
+                            <div id="kunFileNameDisplay" class="file-name-display">
+                                ✅ <span id="kunFileName"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-navigation">
+                        <button type="button" class="btn-prev" onclick="goToModalStep('kundali', 1)">
+                            ← Back
+                        </button>
+                        <button type="submit" class="btn-next">
+                            Submit & Send ✨
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- HERO -->
+
+
+    <section class="hero">
+        <div class="hero-track">
+            <div class="hero-marquee">
+                <div class="marquee-content">
+                    Authentic Vedic Astrology • Personalized Guidance • Trusted Spiritual Solutions
+                </div>
+                <div class="marquee-content">
+                    Authentic Vedic Astrology • Personalized Guidance • Trusted Spiritual Solutions
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="service-card" data-link="/pages/Consultation_Dosh Nivaran.html"> <video autoplay muted loop>
+                <source src="assets/videos/consult.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <h2>Consultation & Dosh Nivaran</h2>
+            </div>
+        </div>
+        <div class="service-card" data-link="/pages/Yantra_Mala_Gemstones.html"> <video autoplay muted loop>
+                <source src="assets/videos/yantra.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <h2>Yantra, Mala & Gemstones</h2>
+            </div>
+        </div>
+        <div class="service-card" data-link="/pages/Katha_Vachan.html"> <video autoplay muted loop>
+                <source src="assets/videos/katha.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <h2>Katha Vachan</h2>
+            </div>
+        </div>
+        <div class="service-card" data-link="/pages/Pooja_Paath.html"> <video autoplay muted loop>
+                <source src="assets/videos/pooja.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <h2>Pooja & Paath</h2>
+            </div>
+        </div>
+    </section>
+    <!-- ===============================
+   YOUTUBE REFERENCE SECTION
+================================ -->
+    <section class="yt-section">
+        <div class="yt-intro">
+            <h2>Watch Our Latest Spiritual Guidance</h2>
+            <p>
+                Bhakti Vansh shares divine insights on astrology, kundli analysis,
+                grah dosh nivaran, and powerful remedies to bring peace, prosperity,
+                and positivity into your life.
+            </p>
+        </div>
+        <!-- MAIN VIDEO (PLAY ON SITE) -->
+        <div class="yt-main">
+            <iframe src="https://www.youtube.com/embed/l4OmVgK7L10" title="Pandit Ji Spiritual Guidance"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- OTHER VIDEOS (REDIRECT TO YT) -->
+        <div class="yt-grid">
+
+            <a href="https://www.youtube.com/live/OnJ4MLIKEZ8" target="_blank" class="yt-card">
+                <img src="https://img.youtube.com/vi/OnJ4MLIKEZ8/hqdefault.jpg" alt="Video 2">
+            </a>
+
+            <a href="https://www.youtube.com/live/NCozHhmKscE" target="_blank" class="yt-card">
+                <img src="https://img.youtube.com/vi/NCozHhmKscE/hqdefault.jpg" alt="Video">
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=LG9jLpslMsI" target="_blank" class="yt-card">
+                <img src="https://img.youtube.com/vi/LG9jLpslMsI/hqdefault.jpg" alt="Video 3">
+            </a>
+
+        </div>
+    </section>
+
+    <section class="astro-cta">
+        <div class="astro-cta-box">
+
+            <span class="astro-badge">Trusted Astrology Services</span>
+
+            <h2>
+                Solutions for Life, Guided by <span>Sanatan Vidya</span>
+            </h2>
+
+            <p>
+                From astrology consultation and dosh nivaran to pooja, paath,
+                katha vachan and sacred remedies — receive guidance
+                with devotion, clarity and responsibility.
+            </p>
+
+            <a href="https://wa.me/919711887998?text=%F0%9F%99%8F%20Namaste%20Pandit%20Ji,%0AI%20would%20like%20astrology%20guidance.%0APlease%20guide%20me."
+                target="_blank" class="astro-btn">
+                Consult on WhatsApp
+            </a>
+
+        </div>
+    </section>
+
+
+    <footer class="astro-footer">
+        <div class="footer-container">
+
+            <!-- BRAND -->
+            <div class="footer-col">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <img src="/assets/imgs/logo.png" alt="logo">
+                    </a>
+
+                    <div class="footer-brand-text">
+                        <span class="brand-bhakti">Shiv Shakti</span>
+                        <span class="brand-vansh">Jyotish Kendra</span>
+                    </div>
+                </div>
+                <p>
+                    Authentic Vedic astrology guidance for life, career, marriage,
+                    health and spiritual peace.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="/pages/about.html">About</a></li>
+                    <li><a href="/index.html#services">Services</a></li>
+                    <li><a href="/pages/testimonial.html">Reviews</a></li>
+                </ul>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/pages/Consultation_Dosh Nivaran.html">Consultation & Dosh Nivaran</a></li>
+                    <li><a href="/pages/Yantra_Mala_Gemstones.html">Yantra, Mala & Gemstones</a></li>
+                    <li><a href="/pages/Katha_Vachan.html">Pooja Paath</a></li>
+                    <li><a href="/pages/Pooja_Paath.html">Katha Vachan</a></li>
+                </ul>
+            </div>
+
+            <!-- SOCIAL -->
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/bhaktivansh/" target="_blank"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@Bhaktivansh" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919711887998" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © Shiv Shakti Jyotish Kendra Astrology. All Rights Reserved.
+        </div>
+    </footer>
+
+    <a href="tel:+919910430260" class="floating-call" aria-label="Call Pandit Ji">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+
+    <a href="https://wa.me/919711887998" target="_blank" class="floating-whatsapp" aria-label="WhatsApp Pandit Ji">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <script>
+        document.getElementById("unifiedForm").addEventListener("submit", function (e) {
+            e.preventDefault(); // stop normal form submit
+
+            // Get values
+            const service = document.getElementById("service").value;
+            const name = document.getElementById("unified-name").value;
+            const gender = document.querySelector('input[name="gender"]:checked')?.value || "";
+            const dob = document.getElementById("unified-dob").value;
+            const tob = document.getElementById("unified-tob").value;
+            const pob = document.getElementById("unified-pob").value;
+            const amount = document.getElementById("finalAmount").innerText;
+
+            // WhatsApp message format
+            const message = `
+🙏 *Astrology Consultation Request* 🙏
+
+🔱 *Service:* ${service}
+👤 *Name:* ${name}
+⚧ *Gender:* ${gender}
+📅 *Date of Birth:* ${dob}
+⏰ *Time of Birth:* ${tob}
+📍 *Place of Birth:* ${pob}
+
+💰 *Paid Amount:* ${amount}
+
+
+Please confirm my consultation. Thank you 🙏
+    `;
+
+            // Encode message
+            const encodedMessage = encodeURIComponent(message);
+
+            // WhatsApp number (with country code)
+            const phoneNumber = "919910430260";
+
+            // Redirect to WhatsApp
+            window.open(
+                `https://wa.me/${phoneNumber}?text=${encodedMessage}`,
+                "_blank"
+            );
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

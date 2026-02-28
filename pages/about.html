@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      background: linear-gradient(to right,
+      #e9db24 0%,
+      #ffffff 50%,
+      #e9db24 100%);
+    }
+
+    /* ======================================
+   ABOUT PAGE – HERO TO CTA (THEME MATCH)
+   RESPONSIVE + CLEAN
+====================================== */
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background: white;
+      color: black;
+      min-height: 25vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      text-align: center;
+      padding: 0px 20px 0px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.6rem;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    /* ---------- ABOUT SECTION ---------- */
+    .about-section {
+      max-width: 1200px;
+      margin: 70px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+
+    }
+
+    .about-section img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(122, 74, 0, 0.25);
+    }
+
+    .about-section .text h2 {
+      font-size: 2rem;
+      color: black;
+      margin-bottom: 12px;
+    }
+
+    .about-section .text p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: black;
+    }
+
+    /* ---------- MISSION / VISION ---------- */
+    .mission-vision {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .mission-vision .card {
+      background: white;
+      padding: 30px 22px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(122, 74, 0, 0.2);
+      transition: 0.35s ease;
+    }
+
+    .mission-vision .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 55px rgba(122, 74, 0, 0.35);
+    }
+
+    .mission-vision .card i {
+      font-size: 2.5rem;
+      color: black;
+      margin-bottom: 14px;
+    }
+
+    .mission-vision .card h3 {
+      color: black;
+      margin-bottom: 10px;
+    }
+
+    .mission-vision .card p {
+      color: black;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- TEAM SECTION ---------- */
+    .team-section {
+      max-width: 1200px;
+      margin: 70px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .team-section h2 {
+      font-size: 2rem;
+      color: black;
+      margin-bottom: 40px;
+    }
+
+    .team-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .team-member {
+      background: white;
+      padding: 22px;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(122, 74, 0, 0.2);
+      transition: 0.35s ease;
+    }
+
+    .team-member:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 55px rgba(122, 74, 0, 0.35);
+    }
+
+    .team-member img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-bottom: 12px;
+    }
+
+    .team-member h3 {
+      color: black;
+      margin-bottom: 5px;
+    }
+
+    .team-member p {
+      color:black;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- CTA ---------- */
+    .cta-section {
+      padding: 80px 20px;
+background: linear-gradient(to right,
+      #e9db24 0%,
+      #ffffff 50%,
+      #e9db24 100%);      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      color: black;
+      margin-bottom: 10px;
+    }
+
+    .cta-section p {
+      color: black;
+      margin-bottom: 25px;
+    }
+
+    .chat-btn,
+    .chat-btn:hover,
+    .chat-btn:focus,
+    .chat-btn:active,
+    .cta-btn,
+    .cta-btn:hover,
+    .cta-btn:focus,
+    .cta-btn:active {
+      text-decoration: none;
+    }
+
+    .cta-section .cta-btn {
+      background: #e9db24;
+  color: black;
+      padding: 14px 34px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      transition: 0.3s ease;
+    }
+
+    .cta-section .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 992px) {
+      .about-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-section img {
+        margin: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .cta-section h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo"><a href="/index.html"><img src="/assets/imgs/logo.png" alt="logo" srcset=""></a></div>
+    <!-- HAMBURGER -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav id="navMenu">
+      <ul class="menu">
+
+        <a href="/index.html">Home</a>
+
+        <a href="/pages/about.html">About US</a>
+
+        <li class="dropdown"> <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="/pages/Consultation_Dosh Nivaran.html">Consultation & Dosh Nivaran</a></li>
+            <li><a href="/pages/Yantra_Mala_Gemstones.html">Yantra, Mala & Gemstones</a></li>
+            <li><a href="/pages/Katha_Vachan.html">Katha Vachan</a></li>
+            <li><a href="/pages/Pooja_Paath.html">Pooja & Paath</a></li>
+          </ul>
+        </li>
+        <a href="/pages/testimonial.html">Reviews</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="https://wa.me/919711887998" target="_blank" class="chat-btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          Chat Now
+        </a>
+      </ul>
+    </nav>
+    <div class="profile"> <i class="fa-solid fa-user"></i> </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>About Us</h1>
+    <p>We provide authentic Astrological and spiritual guidance and remedies to help you lead a harmonious life.</p>
+  </section>
+
+  <!-- ABOUT US CONTENT -->
+  <section class="about-section">
+    <img src="/assets/imgs/pandit ji.jpg" alt="About Us Image">
+    <div class="text">
+      <h2>Who We Are</h2>
+      <p>Our Astrological and spiritual consultancy is dedicated to helping individuals find balance and peace through personalized
+        guidance. With years of experience, our experts specialize in Vedic rituals, dosha nivaran, and holistic
+        solutions for spiritual well-being.</p>
+      <p>We believe in creating a supportive environment where everyone can receive guidance tailored to their unique
+        life situations. Our mission is to empower people with knowledge and effective remedies that improve mental,
+        emotional, and spiritual health.</p>
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section class="mission-vision">
+    <div class="card">
+      <i class="fa-solid fa-bullseye"></i>
+      <h3>Our Mission</h3>
+      <p>To provide authentic Astrological and spiritual guidance and dosha remedies that bring peace and balance to our clients’ lives.
+      </p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-eye"></i>
+      <h3>Our Vision</h3>
+      <p>To be recognized as a trusted spiritual consultancy that empowers individuals with knowledge, awareness, and
+        positive transformation.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-heart"></i>
+      <h3>Our Values</h3>
+      <p>Integrity, authenticity, empathy, and dedication to our clients’ spiritual and personal growth.</p>
+    </div>
+  </section>
+
+  <!--   Team Lead
+  <section class="team-section">
+    <h2>Meet Our Experts</h2>
+    <div class="team-container">
+      <div class="team-member">
+        <img src="/assets/imgs/user1.jpg" alt="Team Member 1">
+        <h3>Ravi Sharma</h3>
+        <p>Spiritual Consultant & Dosha Specialist</p>
+      </div>
+
+      <div class="team-member">
+        <img src="/assets/imgs/user2.jpg" alt="Team Member 2">
+        <h3>Priya Verma</h3>
+        <p>Vedic Ritual Expert</p>
+      </div>
+
+      <div class="team-member">
+        <img src="/assets/imgs/user3.jpg" alt="Team Member 3" height="200px">
+        <h3>Anjali Kapoor</h3>
+        <p>Katha & Spiritual Storytelling</p>
+      </div>
+
+      <div class="team-member">
+        <img src="/assets/imgs/user4.jpg" alt="Team Member 4" height="200px">
+        <h3>Sandeep Rao</h3>
+        <p>Astrology & Consultation Expert</p>
+      </div>
+    </div>
+  </section>
+  -->
+  <!-- CTA -->
+  <section class="astro-cta">
+    <div class="astro-cta-box">
+
+      <span class="astro-badge">Trusted Astrology Services</span>
+
+      <h2>
+        Solutions for Life, Guided by <span>Sanatan Vidya</span>
+      </h2>
+
+      <p>
+        From astrology consultation and dosh nivaran to pooja, paath,
+        katha vachan and sacred remedies — receive guidance
+        with devotion, clarity and responsibility.
+      </p>
+
+      <a href="https://wa.me/919711887998?text=%F0%9F%99%8F%20Namaste%20Pandit%20Ji,%0AI%20would%20like%20astrology%20guidance.%0APlease%20guide%20me."
+        target="_blank" class="astro-btn">
+        Consult on WhatsApp
+      </a>
+
+    </div>
+  </section>
+
+    <footer class="astro-footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div class="footer-col">
+<div class="footer-brand">
+  <a href="index.html" class="footer-logo">
+    <img src="/assets/imgs/logo.png" alt="logo">
+  </a>
+
+  <div class="footer-brand-text">
+    <span class="brand-bhakti">Shiv Shakti</span>
+    <span class="brand-vansh">Jyotish Kendra</span>
+  </div>
+</div>
+      <p>
+        Authentic Vedic astrology guidance for life, career, marriage,
+        health and spiritual peace.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/pages/about.html">About</a></li>
+        <li><a href="/index.html#services">Services</a></li>
+        <li><a href="/pages/testimonial.html">Reviews</a></li>
+      </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="/pages/Consultation_Dosh Nivaran.html">Consultation & Dosh Nivaran</a></li>
+        <li><a href="/pages/Yantra_Mala_Gemstones.html">Yantra, Mala & Gemstones</a></li>
+        <li><a href="/pages/Katha_Vachan.html">Pooja Paath</a></li>
+        <li><a href="/pages/Pooja_Paath.html">Katha Vachan</a></li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="footer-col">
+      <h4>Connect With Us</h4>
+
+      <div class="footer-social">
+        <a href="https://www.facebook.com/bhaktivansh/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@Bhaktivansh" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/919711887998" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Shiv Shakti Jyotish Kendra Astrology. All Rights Reserved.
+  </div>
+</footer>
+  <a href="tel:+919910430260" class="floating-call" aria-label="Call Pandit Ji">
+  <i class="fa-solid fa-phone"></i>
+</a>
+
+<a href="https://wa.me/919711887998"
+   target="_blank"
+   class="floating-whatsapp"
+   aria-label="WhatsApp Pandit Ji">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+  <script src="/js/main.js"></script>
+</body>
+
+</html>
